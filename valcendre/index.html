@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grand Hôtel Valcendre</title>
+<meta name="description" content="Concept website for a fictional lakeside grand hotel. All imagery and film is AI-generated.">
+<style>
+@font-face{font-family:Marcellus;src:url(fonts/marcellus.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hanken;src:url(fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--stone:#f1f0ec;--ink:#16211f;--iron:#1d3733;--iron2:#274a44;--velvet:#5b1f36;--mist:#c9d6d1;--gut:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--stone);color:var(--ink);font:17px/1.6 Hanken,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,4.2vw,66px)}
+h2{font-size:clamp(31px,3.7vw,52px)}
+p{margin:0;max-width:52ch;text-wrap:pretty}
+h2+p{margin-top:20px}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border:0;border-radius:2px;background:var(--velvet);color:#fff;font:600 16px/1 Hanken,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .25s}
+.btn:hover{background:#74294a}
+
+/* opening film */
+.film{position:relative;height:100svh;min-height:580px;color:#fff;background:#111;overflow:hidden}
+.film video{position:absolute;inset:0}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,16,15,.55),transparent 24%),linear-gradient(90deg,rgba(9,16,15,.78),rgba(9,16,15,.4) 26%,transparent 44%)}
+.film>header,.film>div{position:relative;z-index:1}
+header{display:flex;align-items:center;gap:36px;padding:22px var(--gut)}
+header>a:first-child{font:400 22px/1.1 Marcellus,Georgia,serif;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:30px}
+nav a{text-decoration:none;padding:12px 0;border-bottom:1px solid transparent;transition:border-color .25s}
+nav a:hover{border-color:#fff}
+.open{position:absolute!important;left:var(--gut);right:var(--gut);bottom:clamp(34px,6vh,72px)}
+.open h1{max-width:9.5ch}
+.open p{margin:18px 0 26px;max-width:32ch}
+.quiet{position:absolute;right:0;bottom:0;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.55);border-radius:2px;background:rgba(9,16,15,.35);color:#fff;font:500 15px Hanken,system-ui,sans-serif;cursor:pointer}
+
+/* the house */
+.house{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,7vw,110px);align-items:center;padding:clamp(64px,10vw,150px) var(--gut)}
+.house figure{margin:0;aspect-ratio:4/5}
+.house p+p{margin-top:16px}
+
+/* full-width scenes with text laid over the quiet side of the frame */
+.scene{position:relative;min-height:min(94svh,900px);display:grid;align-items:end;color:#fff;background:var(--iron);overflow:hidden}
+.scene>img,.scene>video{position:absolute;inset:0}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,18,16,.8),rgba(9,18,16,.42) 38%,transparent 66%)}
+.scene>div{position:relative;z-index:1;padding:clamp(40px,6vw,88px) var(--gut);max-width:calc(var(--gut) + 560px)}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(14px,1.6vw,24px);padding:0 var(--gut)}
+.rooms>:first-child{aspect-ratio:16/10}
+.words{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(32px,7vw,110px);padding:clamp(32px,4vw,56px) var(--gut) clamp(64px,9vw,130px)}
+.words p{margin:0}
+
+/* table and bar */
+.table{background:var(--iron);color:#fff;padding:clamp(56px,8vw,120px) 0}
+.table .words{padding-top:0;padding-bottom:clamp(32px,4vw,56px)}
+.pair{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(14px,1.6vw,24px)}
+.pair>*{height:clamp(320px,48vw,700px)}
+.pair figure{margin:0;position:relative}
+figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 18px;background:linear-gradient(transparent,rgba(9,16,15,.78));color:#fff;font-size:16px}
+
+/* outside */
+.out{padding:clamp(64px,9vw,130px) var(--gut)}
+.out .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(14px,1.6vw,24px);margin-top:clamp(32px,4vw,56px)}
+.out .grid>*{height:clamp(280px,40vw,600px)}
+.out .grid img:first-child{object-position:78% 50%}
+.wide{height:clamp(320px,58vw,860px)}
+
+/* enquiry */
+.ask{background:var(--iron);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,7vw,110px);padding:clamp(64px,9vw,130px) var(--gut)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+label{display:grid;gap:8px;font-size:15px;color:var(--mist)}
+input,select{width:100%;min-height:50px;padding:0 14px;border:1px solid #6d8a83;border-radius:2px;background:var(--iron2);color:#fff;color-scheme:dark;font:400 16px Hanken,system-ui,sans-serif}
+.full{grid-column:1/-1}
+output{display:block;min-height:1.6em;color:var(--mist)}
+footer{background:#122421;color:var(--mist);padding:34px var(--gut);display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;font-size:15px}
+footer p{max-width:70ch}
+
+@media(max-width:820px){
+  nav{display:none}
+  .house,.rooms,.words,.pair,.out .grid,.ask{grid-template-columns:minmax(0,1fr)}
+  .house figure{order:-1}
+  .pair>*,.out .grid>*{height:auto;aspect-ratio:4/3}
+  .rooms>:last-child{aspect-ratio:4/5}
+  /* On phones the film and clips sit above the words, square, so hands, glass and faces stay in frame. */
+  .film{height:auto;min-height:0;background:var(--iron)}
+  .film>video,.scene>video{position:static;height:auto;aspect-ratio:1/1}
+  .film::after{height:100px;bottom:auto;background:linear-gradient(rgba(9,16,15,.6),transparent)}
+  .film>header{position:absolute;top:0;left:0;right:0}
+  .open{position:static!important;padding:30px var(--gut) 44px}
+  .open h1{max-width:none}
+  .open p{max-width:none}
+  .scene{display:block;min-height:0}
+  .scene::after{display:none}
+  .quiet{position:static;margin-left:10px;min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="film" id="top">
+  <video id="reel" muted loop playsinline autoplay preload="auto" poster="media/1-arrival.jpg" src="media/reel.mp4" aria-label="Short film: a guest arrives, receives her key, the bar, the pool, and a wave from the manager"></video>
+  <header>
+    <a href="#top">Grand Hôtel Valcendre</a>
+    <nav aria-label="Main">
+      <a href="#rooms">Rooms</a><a href="#table">Restaurant and bar</a><a href="#water">Pool</a><a href="#outside">Gardens</a>
+    </nav>
+  </header>
+  <div class="open">
+    <h1>Come up the stairs, the lamps are on</h1>
+    <p>A grand hotel above the lake, with mountains on three sides and a key that still weighs something in your hand.</p>
+    <a class="btn" href="#ask">Plan a stay</a>
+    <button class="quiet" id="pause" type="button">Pause film</button>
+  </div>
+</section>
+
+<section class="house">
+  <div>
+    <h2>Built for people who came for a week and stayed for the season</h2>
+    <p>The glass canopy over the front door has kept rain off arriving guests for more than a century. Under it, the staff will take your bag, learn your name, and leave you alone when you want to be left alone.</p>
+    <p>Inside there is oak underfoot, plaster overhead and a chair by every window that faces the water.</p>
+  </div>
+  <figure><img src="media/03-canopy-detail.jpg" alt="Green iron and frosted glass canopy above the hotel entrance stairs"></figure>
+</section>
+
+<section id="rooms">
+  <div class="rooms">
+    <img src="media/07-room.jpg" alt="Bedroom with grey cloud wallpaper and open doors onto a lake balcony">
+    <img src="media/08-balcony-sunrise.jpg" alt="Coffee on a small balcony table at sunrise above the lake">
+  </div>
+  <div class="words">
+    <h2>Sleep with the doors open</h2>
+    <p>Rooms on the lake side have full-height doors and an iron balcony just wide enough for two coffees. Breakfast comes up whenever you ring for it.</p>
+  </div>
+</section>
+
+<section class="table" id="table">
+  <div class="words">
+    <h2>Dinner starts when the light turns pink</h2>
+    <p>The dining room is one long curve of window. Ask for a table along the glass, then finish the evening at the bar, where the cocktails are stirred, strained and never rushed.</p>
+  </div>
+  <div class="pair">
+    <figure><img src="media/06-restaurant-sunset.jpg" alt="Restaurant with a curved window wall over the lake at sunset"><figcaption>The restaurant, open to non-residents</figcaption></figure>
+    <figure><video class="once" muted playsinline preload="auto" poster="media/3-pour.jpg" src="media/3-pour.mp4" aria-label="Bartender straining a cocktail into a crystal glass"></video><figcaption>The bar, open until the last guest goes up</figcaption></figure>
+  </div>
+</section>
+
+<section class="scene" id="water">
+  <video class="once" muted playsinline preload="auto" poster="media/4-pool.jpg" src="media/4-pool.mp4" aria-label="Guest in a white robe walking beside the dark indoor pool"></video>
+  <div>
+    <h2>The quietest room in the house has water in it</h2>
+    <p>Six lit arches, one dark pool, no music. It opens early for swimmers and stays warm all winter.</p>
+  </div>
+</section>
+
+<section class="out" id="outside">
+  <h2>Down through the garden to the lake</h2>
+  <p>Take the long staircase past the clipped yews. At the bottom there is a wooden pavilion, a path along the shore and somewhere to sit.</p>
+  <div class="grid">
+    <img src="media/10-terrace-breakfast.jpg" alt="Breakfast table on the stone terrace above the lake">
+    <img src="media/11-garden-stairs.jpg" alt="Stone garden stairs leading down to a lakeside pavilion">
+  </div>
+</section>
+<div class="wide"><img src="media/12-aerial-sunrise.jpg" alt="The hotel and its gardens beside the lake, seen from the air"></div>
+
+<section class="scene" id="welcome">
+  <video class="once" muted playsinline preload="auto" poster="media/5-wave.jpg" src="media/5-wave.mp4" aria-label="The general manager waving at the entrance"></video>
+  <div>
+    <h2>You will know who to look for</h2>
+    <p>Hélène runs the house and still meets most arrivals herself. If you are coming late, tell her, and the lamps will stay on.</p>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div>
+    <h2>Tell us when, we will tell you which room has the best light</h2>
+    <p>Give us your dates and a way to reach you.</p>
+  </div>
+  <form id="enquiry">
+    <label for="arrive">Arrive<input id="arrive" type="date" required></label>
+    <label for="leave">Leave<input id="leave" type="date" required></label>
+    <label for="guests">Guests<select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <label for="side">Room side<select id="side"><option>Lake</option><option>Garden</option><option>Forest</option></select></label>
+    <label class="full" for="email">Email<input id="email" type="email" autocomplete="email" required></label>
+    <div class="full"><button class="btn" type="submit">Send enquiry</button></div>
+    <output class="full" id="reply" for="arrive leave guests side email"></output>
+  </form>
+</section>
+
+<footer>
+  <p>Grand Hôtel Valcendre is a fictional hotel made for a design test. Every photo, person and clip on this page is AI-generated.</p>
+  <a href="#top">Back to the top</a>
+</footer>
+
+<script>
+{
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const reel = document.getElementById('reel'), pause = document.getElementById('pause');
+  const label = () => { pause.textContent = reel.paused ? 'Play film' : 'Pause film'; };
+  pause.addEventListener('click', () => { reel.paused ? reel.play().catch(() => {}) : reel.pause(); });
+  reel.addEventListener('play', label); reel.addEventListener('pause', label);
+  if (calm) { reel.removeAttribute('autoplay'); reel.pause(); label(); }
+
+  // Section clips play once as they come into view and rest on their last frame. Tap or hover replays.
+  const clips = [...document.querySelectorAll('.once')];
+  const run = v => { if (v.paused) { v.currentTime = 0; v.play().catch(() => {}); } };
+  if (!calm) {
+    const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) run(e.target); }), { threshold: .55 });
+    clips.forEach(v => { seen.observe(v); (v.closest('figure,section')).addEventListener('pointerenter', () => run(v)); });
+  }
+
+  const arrive = document.getElementById('arrive'), leave = document.getElementById('leave');
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+  arrive.min = day(0); leave.min = day(1);
+  arrive.addEventListener('change', () => {
+    if (!arrive.value) return;
+    const [y, m, d] = arrive.value.split('-').map(Number); leave.min = iso(new Date(y, m - 1, d + 1));
+    if (leave.value && leave.value < leave.min) leave.value = leave.min;
+  });
+  document.getElementById('enquiry').addEventListener('submit', e => {
+    e.preventDefault();
+    document.getElementById('reply').textContent = 'Looks good. This is a concept site, so nothing was sent.';
+  });
+}
+</script>
+</body>
+</html>
